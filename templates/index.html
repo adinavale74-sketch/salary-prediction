@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Salary Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>💼 Salary Prediction</h1>
+
+            <p class="subtitle">
+                Machine Learning Based Salary Predictor
+            </p>
+
+            <form action="/predict" method="POST">
+
+                <label>Experience (Years)</label>
+
+                <input
+                    type="number"
+                    name="experience"
+                    placeholder="Enter experience"
+                    min="0"
+                    step="0.1"
+                    required
+                >
+
+                <label>Test Score</label>
+
+                <input
+                    type="number"
+                    name="test_score"
+                    placeholder="Enter test score"
+                    min="0"
+                    max="100"
+                    required
+                >
+
+                <label>Interview Score</label>
+
+                <input
+                    type="number"
+                    name="interview_score"
+                    placeholder="Enter interview score"
+                    min="0"
+                    max="100"
+                    required
+                >
+
+                <button type="submit">
+                    Predict Salary
+                </button>
+
+            </form>
+
+            {% if prediction %}
+
+            <div class="result">
+
+                <h2>Predicted Salary</h2>
+
+                <p>{{ prediction }}</p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
